@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>HG PRO — CapCut Pro & Canva Pro</title>
+  <meta name="description" content="Compras rápidas: CapCut Pro e Canva Pro. Pagamento por WhatsApp ou PayPal/Stripe." />
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --accent:#ffcc33;
+      --muted:#98a0b3;
+      --glass: rgba(255,255,255,0.03);
+      --radius:12px;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.02), transparent 40%),
+        radial-gradient(600px 300px at 10% 10%, rgba(255,204,51,0.04), transparent 8%),
+        var(--bg);
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      line-height:1.45;
+      padding:24px;
+    }
+    .container{max-width:980px;margin:0 auto}
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom:28px;
+    }
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .logo{
+      width:56px;height:56px;border-radius:12px;background:var(--glass);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--accent);font-size:18px;
+      box-shadow: 0 6px 18px rgba(2,6,23,0.6);
+    }
+    h1{margin:0;font-size:20px;}
+    p.lead{margin:0;color:var(--muted);font-size:14px}
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+      gap:18px;
+      margin-bottom:22px;
+    }
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:var(--radius);
+      padding:18px;
+      box-shadow: 0 6px 18px rgba(2,6,23,0.6);
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    .product-title{display:flex;align-items:center;gap:12px}
+    .product-icon{
+      width:56px;height:56px;border-radius:10px;background:var(--card);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;color:var(--accent)
+    }
+    .price{font-weight:800;font-size:20px;color:var(--accent)}
+    .features{margin:12px 0;color:var(--muted);font-size:14px}
+    .btn-row{display:flex;gap:8px;flex-wrap:wrap}
+    .btn{
+      padding:10px 14px;border-radius:10px;border:0;cursor:pointer;font-weight:700;
+    }
+    .whatsapp{
+      background:linear-gradient(90deg,#25D366,#1DA851);
+      color:#04220a;
+    }
+    .paypal{
+      background:linear-gradient(90deg,#003087,#009cde);
+      color:white;
+    }
+    .more{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+    footer{margin-top:28px;padding:18px;border-radius:12px;background:transparent;border:1px solid rgba(255,255,255,0.02);color:var(--muted);font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .contact{display:flex;gap:8px;align-items:center}
+    form.contact-form{display:flex;gap:8px;flex-direction:column}
+    input, textarea, button {outline:none}
+    .center{display:flex;align-items:center;justify-content:center}
+    @media (max-width:600px){
+      header{flex-direction:column;align-items:flex-start}
+      .brand{gap:8px}
+      footer{flex-direction:column;align-items:flex-start;gap:12px}
+    }
+
+    .modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,0.5);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
+    .modal{background:linear-gradient(180deg, #071029, #081525);border-radius:12px;padding:18px;max-width:520px;width:100%;border:1px solid rgba(255,255,255,0.03);}
+    .close{background:transparent;border:0;color:var(--muted);font-weight:700;cursor:pointer}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">HG</div>
+        <div>
+          <h1>HG PRO — CapCut Pro & Canva Pro</h1>
+          <p class="lead">Entrega rápida via mensagem — preço e licença digital. Suporte por WhatsApp.</p>
+        </div>
+      </div>
+      <div class="center">
+        <strong style="color:var(--accent)">Promoção:</strong>&nbsp;<span style="color:var(--muted)">Compre pelo WhatsApp e receba instruções em até 1 hora.</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="grid">
+        <article class="card">
+          <div class="product-title">
+            <div class="product-icon">CC</div>
+            <div>
+              <div style="font-weight:800">CapCut Pro</div>
+              <div style="color:var(--muted);font-size:13px">Edição avançada para seus vídeos, templates e recursos Pro.</div>
+            </div>
+          </div>
+
+          <div style="margin-top:12px" class="price">US$ 10</div>
+          <div class="features">
+            • Licença digital (envio por mensagem)<br>
+            • Arquivos/ativação + instruções<br>
+            • Suporte por WhatsApp
+          </div>
+
+          <div class="btn-row">
+            <button class="btn whatsapp" onclick="buyWhatsApp('CapCut Pro','US$ 10')">Comprar via WhatsApp</button>
+            <button class="btn paypal" onclick="openPayPal('CapCut Pro','10')">Pagar com PayPal</button>
+            <button class="btn more" onclick="openDetails('CapCut Pro','CapCut Pro é ideal para criadores que...')">Mais detalhes</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="product-title">
+            <div class="product-icon">CV</div>
+            <div>
+              <div style="font-weight:800">Canva Pro</div>
+              <div style="color:var(--muted);font-size:13px">Acesso às ferramentas premium do Canva para criar artes profissionais.</div>
+            </div>
+          </div>
+
+          <div style="margin-top:12px" class="price">US$ 15</div>
+          <div class="features">
+            • Licença / Tutorial de acesso<br>
+            • Modelos e kits de marca (quando aplicável)<br>
+            • Suporte por WhatsApp
+          </div>
+
+          <div class="btn-row">
+            <button class="btn whatsapp" onclick="buyWhatsApp('Canva Pro','US$ 15')">Comprar via WhatsApp</button>
+            <button class="btn paypal" onclick="openPayPal('Canva Pro','15')">Pagar com PayPal</button>
+            <button class="btn more" onclick="openDetails('Canva Pro','Canva Pro inclui...')">Mais detalhes</button>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = "5531984330501";
+
+    function buyWhatsApp(product, price){
+      const message = encodeURIComponent(
+        `Olá! Quero comprar *${product}* — ${price}.`
+      );
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
+      window.open(url, "_blank");
+    }
+
+    function openPayPal(product, amount){
+      alert("Configure seu link PayPal no código.");
+    }
+
+    function openDetails(title, body){
+      alert(title + ": " + body);
+    }
+  </script>
+
+</body>
+</html>
